@@ -123,10 +123,10 @@ export function Projects() {
           label="Projetos"
           title={
             <>
-              Trabalhos <span className="accent-serif">selecionados.</span>
+              Sistemas que já <span className="accent-serif">construí.</span>
             </>
           }
-          description="Projetos recentes — cada um com um desafio próprio, do back-end seguro à página que precisa converter."
+          description="Plataformas completas, sistema de agendamento e páginas para atrair cliente. Cada um com um desafio diferente."
         />
 
         <div ref={listRef} className="flex flex-col gap-6 lg:gap-[14vh]">
