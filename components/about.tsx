@@ -1,5 +1,5 @@
 import type React from "react"
-import { Code2, Rocket, Building2 } from "lucide-react"
+import { MessagesSquare, Server, GraduationCap } from "lucide-react"
 import { Reveal } from "@/components/reveal"
 import { SectionHeading } from "@/components/section-heading"
 
@@ -10,35 +10,36 @@ const STATS = [
   { value: "2027", label: "conclusão em ADS — Senac" },
 ]
 
-const FOCUS: { Icon: typeof Code2; title: string; body: React.ReactNode }[] = [
+const FOCUS: { Icon: typeof Server; title: string; body: React.ReactNode }[] = [
   {
-    Icon: Code2,
-    title: "Foco técnico",
+    Icon: MessagesSquare,
+    title: "Conversa de dono para dono",
     body: (
       <>
-        APIs REST, autenticação OAuth2/JWT e integração front-end/back-end. No estágio na{" "}
-        <strong className="font-medium text-ink">2D Telecom</strong> desenvolvi diagnóstico de sistemas, resolução de
-        problemas e comunicação com stakeholders.
+        Você explica a rotina do seu jeito e eu traduzo em automação. Nada de termo técnico na conversa: o que
+        importa é <strong className="font-medium text-ink">quanto tempo e quanto cliente</strong> você deixa de
+        perder.
       </>
     ),
   },
   {
-    Icon: Rocket,
-    title: "Inovação",
+    Icon: Server,
+    title: "Estrutura própria",
     body: (
       <>
-        No <strong className="font-medium text-ink">CampusMobile 2026</strong> evoluí soluções em um ambiente de
-        mentorias e inovação, fortalecendo minha visão de produto e desenvolvimento ágil.
+        As automações rodam em <strong className="font-medium text-ink">servidor que eu mesmo administro</strong>,
+        sem depender de conta gratuita de terceiros que pode mudar de regra de uma hora para outra.
       </>
     ),
   },
   {
-    Icon: Building2,
-    title: "Atuação atual",
+    Icon: GraduationCap,
+    title: "Base técnica de verdade",
     body: (
       <>
-        <strong className="font-medium text-ink">Analista de Inovação</strong> na Prefeitura do Recife, na Secretaria
-        de Planejamento e Gestão (SEPLAN), levando tecnologia para a gestão pública da cidade.
+        Formação em Análise e Desenvolvimento de Sistemas, <strong className="font-medium text-ink">Aluno Destaque
+        na Residência do Porto Digital</strong> e experiência construindo sistemas completos com Java, Spring Boot e
+        React.
       </>
     ),
   },
@@ -49,11 +50,11 @@ export function About() {
     <section id="about" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
         <SectionHeading
-          index="01"
+          index="04"
           label="Sobre"
           title={
             <>
-              Do protótipo <span className="accent-serif">ao deploy.</span>
+              Quem faz o <span className="accent-serif">seu projeto.</span>
             </>
           }
         />
@@ -62,9 +63,9 @@ export function About() {
           {/* Declaração de abertura */}
           <Reveal className="lg:col-span-7">
             <p className="text-pretty text-2xl font-medium leading-[1.35] tracking-tight text-ink sm:text-[2rem]">
-              Sou desenvolvedor Full Stack com formação em tecnologias modernas como{" "}
-              <span className="text-tone-accent">Java, Spring Boot, React e MySQL</span>, e experiência prática
-              construindo aplicações web completas — da concepção à implantação.
+              Sou desenvolvedor em Recife e monto{" "}
+              <span className="text-tone-accent">automações e sistemas para negócios pequenos</span>. Cuido de tudo,
+              da primeira conversa ao ajuste depois de entregue, e você fala direto comigo.
             </p>
           </Reveal>
 
