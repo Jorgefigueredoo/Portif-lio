@@ -16,12 +16,12 @@ const instrument = Instrument_Serif({
 })
 
 export const metadata: Metadata = {
-  title: "Jorge Antonio — Desenvolvedor Full Stack",
+  title: "Jorge Antonio — Automação e sistemas para negócios locais",
   description:
-    "Portfólio de Jorge Antonio, desenvolvedor Full Stack em Recife. Java, Spring Boot, React e Next.js — do protótipo ao deploy.",
+    "Automação de atendimento e sistemas sob medida para negócios locais em Recife: resposta fora do horário, aviso de reparo pronto, pedido de avaliação no Google e lembrete de troca.",
   openGraph: {
-    title: "Jorge Antonio — Desenvolvedor Full Stack",
-    description: "Java, Spring Boot, React e Next.js — do protótipo ao deploy.",
+    title: "Jorge Antonio — Automação e sistemas para negócios locais",
+    description: "Tiro do seu dia o trabalho que se repete: responder, avisar e lembrar o cliente na hora certa.",
     images: ["/images/portfolio-preview.png"],
     locale: "pt_BR",
     type: "website",
