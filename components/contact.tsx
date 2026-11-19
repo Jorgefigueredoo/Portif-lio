@@ -1,16 +1,19 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, MapPin, Phone } from "lucide-react"
+import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, MapPin, MessageCircle } from "lucide-react"
 import { Reveal } from "@/components/reveal"
 import { RevealWords } from "@/components/reveal-words"
 
 const EMAIL = "jorgeafigueredo@gmail.com"
+const WHATSAPP = `https://wa.me/5581973324911?text=${encodeURIComponent(
+  "Oi, Jorge! Vi seu site e queria conversar sobre automação para o meu negócio.",
+)}`
 
 const CHANNELS = [
   { Icon: Linkedin, label: "LinkedIn", value: "jorge-antonio", href: "https://www.linkedin.com/in/jorge-antonio-282874303/" },
   { Icon: Github, label: "GitHub", value: "Jorgefigueredoo", href: "https://github.com/Jorgefigueredoo" },
-  { Icon: Phone, label: "Telefone", value: "+55 (81) 97332-4911", href: "tel:+5581973324911" },
+  { Icon: MessageCircle, label: "WhatsApp", value: "+55 (81) 97332-4911", href: WHATSAPP },
   { Icon: Mail, label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
 ]
 
@@ -38,25 +41,26 @@ export function Contact() {
       <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
         <Reveal variant="wipe">
           <div className="flex items-center gap-4 border-t border-line pt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-dim">
-            <span className="text-tone-accent">(06)</span>
+            <span className="text-tone-accent">(08)</span>
             <span>Contato</span>
           </div>
         </Reveal>
 
         <h2 className="mt-12 text-balance text-[3rem] font-semibold leading-[0.98] text-ink sm:text-7xl lg:text-[7.5rem]">
-          <RevealWords text="Vamos construir algo" step={60} />{" "}
-          <RevealWords text="juntos?" delay={280} className="accent-serif" />
+          <RevealWords text="Onde o seu negócio" step={60} />{" "}
+          <RevealWords text="perde tempo?" delay={280} className="accent-serif" />
         </h2>
 
         <Reveal delay={150}>
           <p className="mt-8 max-w-xl text-pretty text-lg leading-relaxed text-ink-soft">
-            Quer conversar sobre uma oportunidade, um projeto ou uma ideia? Me mande uma mensagem.
+            Me conta como é a rotina aí. Numa conversa curta eu digo o que dá para automatizar e o que não vale a
+            pena. Respondo em até 1 dia útil.
           </p>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a href={`mailto:${EMAIL}`} className="btn-primary !py-4 text-base">
-              <Mail className="h-4 w-4" />
-              Enviar email
+            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="btn-primary !py-4 text-base">
+              <MessageCircle className="h-4 w-4" />
+              Chamar no WhatsApp
             </a>
             <button type="button" onClick={copyEmail} className="btn-ghost !py-4 font-mono text-sm">
               {copied ? <Check className="h-4 w-4 text-tone-live" /> : <Copy className="h-4 w-4" />}
