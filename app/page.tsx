@@ -4,6 +4,8 @@ import { ScrollProgress } from "@/components/scroll-progress"
 import { SmoothScroll } from "@/components/smooth-scroll"
 import { ScrollytellingHero } from "@/components/scrollytelling-hero"
 import { Marquee } from "@/components/marquee"
+import { Services } from "@/components/services"
+import { Process } from "@/components/process"
 import { About } from "@/components/about"
 import { Experience } from "@/components/experience"
 import { Projects } from "@/components/projects"
@@ -22,9 +24,11 @@ export default function Home() {
       <main className="relative z-10">
         <ScrollytellingHero />
         <Marquee />
+        <Services />
+        <Process />
+        <Projects />
         <About />
         <Experience />
-        <Projects />
         <Skills />
         <Certifications />
         <Contact />
