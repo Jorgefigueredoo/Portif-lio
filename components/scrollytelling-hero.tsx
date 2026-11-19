@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, type ReactNode } from "react"
+import { useEffect, useRef } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react"
@@ -21,27 +21,27 @@ type Step = { label: string; eyebrow: string; segments: Segment[]; sub: string }
 const STEPS: Step[] = [
   {
     label: "Olá",
-    eyebrow: "Desenvolvedor Full Stack",
-    segments: [{ text: "Olá, eu sou o" }, { text: "Jorge Antonio.", accent: true }],
-    sub: "Construo aplicações web completas — do banco de dados ao deploy — com Java, Spring Boot e React.",
+    eyebrow: "Automação e sistemas para negócios locais",
+    segments: [{ text: "Tiro do seu dia o trabalho que" }, { text: "se repete.", accent: true }],
+    sub: "Sou o Jorge Antonio, desenvolvedor em Recife. Automatizo o atendimento do seu negócio (responder, avisar, lembrar) e construo sistemas sob medida.",
   },
   {
-    label: "Stack",
-    eyebrow: "Como eu construo",
-    segments: [{ text: "Back-end em" }, { text: "Java & Spring,", accent: true }, { text: "front em React." }],
-    sub: "APIs REST, autenticação OAuth2/JWT e integração ponta a ponta entre as camadas.",
+    label: "Na prática",
+    eyebrow: "Exemplo de atendimento",
+    segments: [{ text: "Mensagem às 21h47." }, { text: "Resposta na hora.", accent: true }],
+    sub: "O cliente pergunta do conserto depois que a loja fechou e recebe o status certo, sem ninguém da equipe pegar no celular.",
   },
   {
-    label: "Trajetória",
-    eyebrow: "Onde atuo hoje",
-    segments: [{ text: "Inovação na" }, { text: "Prefeitura do Recife.", accent: true }],
-    sub: "Analista de Inovação na SEPLAN, depois de passar pela Residência do Porto Digital e pelo CampusMobile.",
+    label: "No dia a dia",
+    eyebrow: "O que sai da sua mão",
+    segments: [{ text: "Sua equipe para de responder a" }, { text: "mesma pergunta.", accent: true }],
+    sub: "Aviso de reparo pronto, pedido de avaliação no Google e lembrete de troca saem sozinhos, na hora certa.",
   },
   {
-    label: "Projetos",
-    eyebrow: "A seguir",
-    segments: [{ text: "Ideias que viraram" }, { text: "produto.", accent: true }],
-    sub: "Seis projetos — de plataformas full stack a landing pages. Role para conhecer.",
+    label: "Sistemas",
+    eyebrow: "Quando precisa de mais",
+    segments: [{ text: "Precisa de sistema?" }, { text: "Eu construo.", accent: true }],
+    sub: "Plataformas completas, com cadastro, painel e relatórios. Role para conhecer os projetos.",
   },
 ]
 
@@ -120,14 +120,14 @@ function PortraitScene() {
             <span className="absolute inset-0 animate-ping rounded-full bg-tone-live" />
             <span className="relative h-1.5 w-1.5 rounded-full bg-tone-live" />
           </span>
-          Portfólio 2026
+          Aceitando projetos
         </div>
 
         <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4 text-white">
           <div className="scene-item">
             <p className="font-serif text-3xl italic leading-none sm:text-4xl">Jorge Antonio</p>
             <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white/65 sm:text-[11px]">
-              Desenvolvedor Full Stack
+              Automação e sistemas
             </p>
           </div>
           <p className="scene-item hidden items-center gap-1.5 whitespace-nowrap sm:flex font-mono text-[10px] uppercase tracking-[0.16em] text-white/65 sm:text-[11px]">
@@ -139,146 +139,103 @@ function PortraitScene() {
   )
 }
 
-const CODE: ReactNode[] = [
-  <span key="a" className="tok-ann">@RestController</span>,
-  <>
-    <span className="tok-ann">@RequestMapping</span>(<span className="tok-str">&quot;/api/auth&quot;</span>)
-  </>,
-  <>
-    <span className="tok-key">public class</span> <span className="tok-type">AuthController</span> {"{"}
-  </>,
-  "",
-  <>
-    {"  "}
-    <span className="tok-ann">@PostMapping</span>(<span className="tok-str">&quot;/login&quot;</span>)
-  </>,
-  <>
-    {"  "}
-    <span className="tok-key">public</span> <span className="tok-type">ResponseEntity</span>&lt;
-    <span className="tok-type">Token</span>&gt; login(
-  </>,
-  <>
-    {"      "}
-    <span className="tok-ann">@RequestBody</span> <span className="tok-type">LoginDTO</span> dto) {"{"}
-  </>,
-  <>
-    {"    "}
-    <span className="tok-key">var</span> user = auth.authenticate(dto);
-  </>,
-  <>
-    {"    "}
-    <span className="tok-key">return</span> <span className="tok-type">ResponseEntity</span>.ok(jwt.sign(user));
-  </>,
-  <>{"  }"}</>,
-  <>{"}"}</>,
+/** Selo que marca a demonstração como exemplo: nomes e números são fictícios. */
+function ExampleBadge({ className = "" }: { className?: string }) {
+  return (
+    <span
+      className={`rounded-full border border-tone-accent/40 bg-tone-accent/10 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-tone-accent sm:text-[10px] ${className}`}
+    >
+      Exemplo
+    </span>
+  )
+}
+
+/* Conversa fictícia: no máximo quatro balões, para caber no palco do celular. */
+const CHAT: { from: "client" | "bot"; text: string; time: string; desktopOnly?: boolean }[] = [
+  { from: "client", text: "Oi, o celular que deixei pra trocar a tela já tá pronto?", time: "21:47" },
+  { from: "bot", text: "Oi, Marina! Seu aparelho (ordem 2381) está pronto para retirar.", time: "21:47" },
+  { from: "bot", text: "A loja abre amanhã às 9h. Quer que a gente separe pra você?", time: "21:47" },
+  { from: "client", text: "Quero sim, obrigada!", time: "21:48", desktopOnly: true },
 ]
 
-const CODE_CHIPS = [
-  { label: "React", className: "-left-3 top-[18%] md:-left-8" },
-  { label: "Next.js", className: "-right-2 top-[38%] md:-right-6" },
-  { label: "PostgreSQL", className: "-left-2 bottom-[16%] md:-left-10" },
-  { label: "Docker", className: "-bottom-3 right-[12%]" },
-]
-
-function CodeScene() {
+function ChatScene() {
   return (
     <div className="scrolly-scene absolute inset-0">
       <div className="scene-frame absolute inset-0 flex flex-col overflow-hidden rounded-3xl border border-line bg-panel">
-        <div className="flex h-11 shrink-0 items-center gap-3 border-b border-line px-4">
-          <span className="flex gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
-            <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
-            <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
+        <div className="flex h-12 shrink-0 items-center gap-3 border-b border-line px-4 sm:h-14">
+          <span className="grid h-7 w-7 place-items-center rounded-full bg-tone-live/20 font-mono text-[10px] font-semibold text-tone-live sm:h-8 sm:w-8 sm:text-[11px]">
+            LB
           </span>
-          <span className="rounded-md bg-panel-2 px-2.5 py-1 font-mono text-[11px] text-ink-soft">
-            AuthController.java
+          <span className="min-w-0 flex-1 leading-tight">
+            <span className="block truncate text-xs font-medium text-ink sm:text-sm">Loja do Bairro</span>
+            <span className="block font-mono text-[9px] text-ink-dim sm:text-[10px]">fechado · abre às 9h</span>
           </span>
+          <ExampleBadge />
         </div>
 
-        <div className="scene-media flex-1 overflow-hidden p-4 font-mono text-[10px] leading-[1.8] text-ink-soft sm:p-6 sm:text-[13px]">
-          {CODE.map((line, index) => (
-            <div key={index} className="scene-item flex whitespace-pre">
-              <span className="w-7 shrink-0 select-none text-ink-dim/50">{index + 1}</span>
-              <span>{line}</span>
+        <div className="scene-media flex flex-1 flex-col justify-center gap-2 overflow-hidden px-3 py-3 sm:gap-3 sm:px-5 sm:py-5">
+          {CHAT.map((message, index) => (
+            <div
+              key={index}
+              className={`scene-item max-w-[84%] rounded-2xl px-3 py-2 text-[11px] leading-snug sm:px-4 sm:py-2.5 sm:text-[15px] ${
+                message.from === "client"
+                  ? "self-start rounded-tl-md bg-panel-2 text-ink"
+                  : "self-end rounded-tr-md bg-tone-live/15 text-ink"
+              } ${message.desktopOnly ? "hidden sm:block" : ""}`}
+            >
+              {message.text}
+              <span className="ml-2 align-bottom font-mono text-[9px] text-ink-dim sm:text-[10px]">{message.time}</span>
             </div>
           ))}
         </div>
 
-        {/* Terminal: a mesma rota respondendo, para fechar a história do código. */}
-        <div className="hidden shrink-0 border-t border-line bg-panel-2/50 px-6 py-4 font-mono text-[12px] leading-[1.8] sm:block">
-          <div className="scene-item text-ink-dim">
-            <span className="text-tone-accent">$</span> curl -X POST /api/auth/login
-          </div>
-          <div className="scene-item">
-            <span className="text-tone-live">200 OK</span>{" "}
-            <span className="text-ink-soft">
-              {"{ "}
-              <span className="tok-str">&quot;token&quot;</span>: <span className="tok-str">&quot;eyJhbGciOiJIUzI1…&quot;</span>
-              {" }"}
-            </span>
-          </div>
-        </div>
-
         <div className="flex h-9 shrink-0 items-center gap-2 border-t border-line px-4 font-mono text-[10px] text-ink-dim sm:text-[11px]">
           <span className="h-1.5 w-1.5 rounded-full bg-tone-live" />
-          API REST · JWT · OAuth2
+          Respondido automaticamente, fora do horário
         </div>
       </div>
 
-      {CODE_CHIPS.map((chip) => (
-        <span
-          key={chip.label}
-          className={`scene-float absolute z-10 rounded-full border border-line bg-panel-2 px-3 py-1.5 font-mono text-[10px] text-ink shadow-[0_14px_30px_-14px_rgb(0_0_0/0.6)] sm:text-xs ${chip.className}`}
-        >
-          {chip.label}
-        </span>
-      ))}
+      <span className="scene-float absolute -left-2 top-[22%] z-10 hidden rounded-full border border-line bg-panel-2 px-3 py-1.5 font-mono text-xs text-ink shadow-[0_14px_30px_-14px_rgb(0_0_0/0.6)] md:-left-8 md:block">
+        Resposta em segundos
+      </span>
     </div>
   )
 }
 
-const JOURNEY = [
-  { year: "2024", title: "Suporte Técnico", org: "2D Telecom" },
-  { year: "2025", title: "Residência · Aluno Destaque", org: "Porto Digital · Liferay" },
-  { year: "2026", title: "CampusMobile", org: "Instituto NET Claro Embratel" },
-  { year: "Hoje", title: "Analista de Inovação", org: "Prefeitura do Recife · SEPLAN", current: true },
+/* Resumo de um dia de automação. Números fictícios, marcados como exemplo. */
+const DAY = [
+  { value: "14", label: "mensagens fora do horário respondidas" },
+  { value: "6", label: "clientes avisados: reparo pronto" },
+  { value: "9", label: "pedidos de avaliação no Google" },
+  { value: "3", label: "lembretes de troca de aparelho" },
 ]
 
-function JourneyScene() {
+function DayScene() {
   return (
     <div className="scrolly-scene absolute inset-0">
       <div className="scene-frame absolute inset-0 flex flex-col overflow-hidden rounded-3xl border border-line bg-panel p-5 sm:p-8">
-        <div className="scene-item flex items-center justify-between">
-          <span className="eyebrow">Trajetória</span>
-          <span className="font-mono text-[11px] text-ink-dim">2024 → hoje</span>
+        <div className="scene-item flex items-center justify-between gap-3">
+          <span className="eyebrow">Hoje, no automático</span>
+          <ExampleBadge />
         </div>
 
-        <ol className="scene-media relative mt-4 flex flex-1 flex-col justify-between sm:mt-8">
-          <span aria-hidden className="absolute bottom-3 left-[5px] top-3 w-px bg-line" />
-          {JOURNEY.map((item) => (
-            <li key={item.year} className="scene-item relative flex gap-4 sm:gap-5">
-              <span className="relative mt-1.5 flex h-[11px] w-[11px] shrink-0">
-                {item.current && <span className="absolute inset-0 animate-ping rounded-full bg-tone-accent/60" />}
-                <span
-                  className={`relative h-[11px] w-[11px] rounded-full border-2 ${
-                    item.current ? "border-tone-accent bg-tone-accent" : "border-line bg-panel"
-                  }`}
-                />
+        <ul className="scene-media mt-3 flex flex-1 flex-col justify-between sm:mt-6">
+          {DAY.map((row) => (
+            <li
+              key={row.label}
+              className="scene-item flex items-center gap-4 border-b border-line py-1.5 last:border-0 sm:gap-6 sm:py-3"
+            >
+              <span className="w-10 shrink-0 text-2xl font-semibold tracking-tight text-tone-accent sm:w-14 sm:text-5xl">
+                {row.value}
               </span>
-              <span className="min-w-0">
-                <span
-                  className={`block font-mono text-[10px] uppercase tracking-[0.16em] sm:text-[11px] ${
-                    item.current ? "text-tone-accent" : "text-ink-dim"
-                  }`}
-                >
-                  {item.year}
-                </span>
-                <span className="mt-0.5 block text-sm font-medium leading-snug text-ink sm:text-lg">{item.title}</span>
-                <span className="block truncate text-xs text-ink-dim sm:text-sm">{item.org}</span>
-              </span>
+              <span className="text-xs leading-snug text-ink sm:text-lg">{row.label}</span>
             </li>
           ))}
-        </ol>
+        </ul>
+
+        <p className="scene-item mt-2 hidden font-mono text-[11px] text-ink-dim sm:block">
+          Números ilustrativos de um dia em uma loja de celular.
+        </p>
       </div>
     </div>
   )
@@ -317,7 +274,7 @@ function ProjectsScene() {
   )
 }
 
-const SCENES = [PortraitScene, CodeScene, JourneyScene, ProjectsScene]
+const SCENES = [PortraitScene, ChatScene, DayScene, ProjectsScene]
 
 /**
  * Hero em scrollytelling com pin.
@@ -565,11 +522,11 @@ export function ScrollytellingHero() {
 
                   {index === 0 && (
                     <div className="step-after mt-8 hidden flex-wrap gap-3 sm:flex">
-                      <Link href="#projects" className="btn-primary">
-                        Ver projetos <ArrowDown className="h-4 w-4" />
+                      <Link href="#services" className="btn-primary">
+                        O que eu automatizo <ArrowDown className="h-4 w-4" />
                       </Link>
                       <Link href="#contact" className="btn-ghost">
-                        Vamos conversar <ArrowUpRight className="h-4 w-4" />
+                        Falar sobre o meu negócio <ArrowUpRight className="h-4 w-4" />
                       </Link>
                     </div>
                   )}
