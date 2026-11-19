@@ -65,7 +65,7 @@ export function Experience() {
     <section id="experience" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
         <SectionHeading
-          index="02"
+          index="05"
           label="Trajetória"
           title={
             <>
