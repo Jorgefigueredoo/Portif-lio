@@ -1,5 +1,5 @@
 /**
- * Faixa com o stack principal rolando continuamente, alternando a Geist
+ * Faixa com os serviços principais rolando continuamente, alternando a Geist
  * cheia com a serifa itálica vazada.
  *
  * A faixa escuta a rolagem (ver <ScrollField>): ela se inclina conforme a
@@ -10,18 +10,14 @@
  */
 export function Marquee() {
   const items = [
-    "Java",
-    "Spring Boot",
-    "React",
-    "Next.js",
-    "TypeScript",
-    "PostgreSQL",
-    "Docker",
-    "APIs REST",
-    "OAuth2 / JWT",
-    "Tailwind CSS",
-    "React Native",
-    "MySQL",
+    "Resposta fora do horário",
+    "Status do reparo",
+    "Avaliação no Google",
+    "Lembrete de troca",
+    "Consulta de restrição",
+    "Sistemas sob medida",
+    "Painéis e relatórios",
+    "Menos trabalho repetido",
   ]
 
   return (
