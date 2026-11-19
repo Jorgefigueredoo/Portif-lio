@@ -27,7 +27,7 @@ export function Certifications() {
     <section id="certifications" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
         <SectionHeading
-          index="05"
+          index="07"
           label="Formação"
           title={
             <>
