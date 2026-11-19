@@ -6,11 +6,11 @@ import { ArrowUpRight, Menu, X } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
 
 const NAV_ITEMS = [
-  { href: "#about", label: "Sobre" },
-  { href: "#experience", label: "Experiência" },
+  { href: "#services", label: "Serviços" },
+  { href: "#process", label: "Como funciona" },
   { href: "#projects", label: "Projetos" },
-  { href: "#skills", label: "Stack" },
-  { href: "#certifications", label: "Formação" },
+  { href: "#about", label: "Sobre" },
+  { href: "#experience", label: "Trajetória" },
 ]
 
 export function Header() {
@@ -59,7 +59,7 @@ export function Header() {
             </span>
             <span className="hidden flex-col leading-tight sm:flex">
               <span className="text-sm font-semibold text-ink">Jorge Antonio</span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-dim">Full Stack · Recife</span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-dim">Automação · Recife</span>
             </span>
           </Link>
 
