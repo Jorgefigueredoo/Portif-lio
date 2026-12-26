@@ -5,8 +5,9 @@
 /* ============================================================
    Papel claro, tinta escura e uma cor de destaque.
 
-   A cor de destaque (--accent) existe só em .btn-primary. Foco, erro,
-   links e ícones usam a tinta: assim o botão é o único ponto de cor.
+   A cor de destaque (--accent) aparece em quatro lugares: botão principal,
+   rótulo de seção, checks de "Como funciona" e sublinhado de "Abrir o site".
+   Só o botão é preenchido com ela. Foco, erro e o resto usam a tinta.
    ============================================================ */
 
 @layer base {
@@ -20,6 +21,15 @@
     --txt-dim: 104 99 91;
     --accent: 196 60 18;
     --accent-strong: 164 48 12;
+
+    /* Respiro acima e abaixo de toda seção da home (ver .section). */
+    --section-space: 3.5rem;
+  }
+
+  @media (min-width: 640px) {
+    :root {
+      --section-space: 5.5rem;
+    }
   }
 
   * {
@@ -55,6 +65,14 @@
 @layer components {
   .container-page {
     @apply mx-auto max-w-6xl px-5 sm:px-8;
+  }
+
+  .section {
+    padding-block: var(--section-space);
+  }
+
+  .section-label {
+    @apply mb-3 text-base font-medium text-accent;
   }
 
   .btn-primary {
@@ -97,19 +115,16 @@
 }
 
 /* ============================================================
-   Entrada discreta das seções (ver <Reveal>). Sem JS, nada se esconde.
+   Entrada discreta das seções (ver <Reveal>). É só um deslize curto: o
+   conteúdo nunca fica invisível à espera da rolagem.
    ============================================================ */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   .reveal {
-    opacity: 0;
     transform: translate3d(0, 12px, 0);
-    transition:
-      opacity 0.5s ease-out,
-      transform 0.5s ease-out;
+    transition: transform 0.5s ease-out;
   }
 
   .reveal.is-visible {
-    opacity: 1;
     transform: none;
   }
 }

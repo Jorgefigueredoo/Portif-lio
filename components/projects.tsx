@@ -51,7 +51,7 @@ function WorkCard({ title, body, image, alt, url }: Work) {
         <p className="mt-5 text-ink-soft">Demonstração</p>
         <h3 className="mt-1 text-2xl font-semibold text-ink sm:text-3xl">{title}</h3>
         <p className="mt-3 text-pretty text-lg leading-relaxed text-ink-soft">{body}</p>
-        <span className="text-link mt-4 inline-flex items-center gap-1.5 py-1 text-lg font-medium text-ink group-hover:decoration-ink">
+        <span className="mt-4 inline-flex items-center gap-1.5 py-1 text-lg font-medium text-ink underline decoration-accent decoration-2 underline-offset-4">
           Abrir o site <ArrowUpRight aria-hidden className="h-5 w-5" />
           <span className="sr-only">(abre em outra aba)</span>
         </span>
@@ -62,9 +62,9 @@ function WorkCard({ title, body, image, alt, url }: Work) {
 
 export function Projects() {
   return (
-    <section id="trabalhos" className="py-20 sm:py-32">
+    <section id="trabalhos" className="section">
       <div className="container-page">
-        <SectionHeading title="Trabalhos" description="Peças que eu construí para mostrar como fica." />
+        <SectionHeading label="Para ver e abrir" title="Trabalhos" description="Peças que eu construí para mostrar como fica." />
         <div className="grid gap-x-8 gap-y-14 md:grid-cols-2">
           {WORKS.map((work) => (
             <Reveal key={work.title}>

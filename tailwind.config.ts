@@ -13,6 +13,7 @@ const config: Config = {
         ink: "rgb(var(--txt) / <alpha-value>)",
         "ink-soft": "rgb(var(--txt-soft) / <alpha-value>)",
         "ink-dim": "rgb(var(--txt-dim) / <alpha-value>)",
+        accent: "rgb(var(--accent) / <alpha-value>)",
       },
       fontFamily: {
         sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],

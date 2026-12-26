@@ -20,7 +20,7 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
 }
 
 const Email = ({ href = `mailto:${SITE.email}` }: { href?: string }) => (
-  <a href={href} className="text-link break-words font-medium text-ink">
+  <a href={href} className="text-link font-medium [overflow-wrap:anywhere] text-ink">
     {SITE.email}
   </a>
 )

@@ -25,9 +25,10 @@ const PROMISES = [
 
 export function Process() {
   return (
-    <section id="como-funciona" className="border-y border-line bg-panel-2 py-20 sm:py-32">
+    <section id="como-funciona" className="border-y border-line section bg-panel-2">
       <div className="container-page">
         <SectionHeading
+          label="Passo a passo"
           title="Como funciona"
           description="Sem surpresa, por etapas. Do primeiro papo à entrega, você sabe o que vai receber e quando."
         />
@@ -46,10 +47,10 @@ export function Process() {
           ))}
         </ol>
 
-        <ul className="mt-14 grid gap-x-8 gap-y-5 border-t border-line pt-10 md:grid-cols-3">
+        <ul className="mt-12 grid items-start gap-x-8 gap-y-5 border-t border-line pt-8 md:grid-cols-3">
           {PROMISES.map((promise) => (
             <li key={promise} className="flex items-start gap-3 text-pretty text-lg leading-relaxed text-ink">
-              <Check aria-hidden className="mt-1.5 h-5 w-5 shrink-0" />
+              <Check aria-hidden className="mt-1.5 h-5 w-5 shrink-0 text-accent" />
               {promise}
             </li>
           ))}

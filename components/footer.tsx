@@ -21,7 +21,7 @@ export function Footer() {
             <h2 className="text-base font-normal tracking-normal text-ink-soft">E-mail</h2>
             <a
               href={`mailto:${SITE.email}`}
-              className="text-link mt-1 inline-block break-words py-1 text-xl font-medium text-ink"
+              className="text-link mt-1 inline-block py-1 text-lg font-medium text-ink [overflow-wrap:anywhere] sm:text-xl"
             >
               {SITE.email}
             </a>

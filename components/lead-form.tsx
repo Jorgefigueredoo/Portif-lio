@@ -232,15 +232,32 @@ export function LeadForm() {
   )
 }
 
+const AFTER_SUBMIT = [
+  "Você envia",
+  "A resposta chega no seu e-mail em menos de um minuto",
+  "Eu te respondo pessoalmente até o próximo dia útil",
+]
+
 export function LeadSection() {
   return (
-    <section id="orcamento" className="border-y border-line bg-panel-2 py-16 sm:py-24">
+    <section id="orcamento" className="border-y border-line section bg-panel-2">
       <div className="container-page grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <h2 className="text-balance text-4xl font-semibold leading-[1.05] text-ink sm:text-6xl">Peça o seu orçamento</h2>
+          <p className="section-label">Comece por aqui</p>
+          <h2 className="text-balance text-4xl font-semibold leading-[1.05] text-ink sm:text-[2.75rem]">Peça o seu orçamento</h2>
           <p className="mt-5 max-w-md text-pretty text-lg leading-relaxed text-ink-soft sm:text-xl">
             Preencha e veja quanto tempo a resposta leva. É assim que um pedido pode funcionar no seu negócio.
           </p>
+          <ol className="mt-8 max-w-md space-y-3 border-t border-line pt-6 text-base leading-relaxed text-ink-soft">
+            {AFTER_SUBMIT.map((step, index) => (
+              <li key={step} className="flex gap-3">
+                <span aria-hidden className="w-4 shrink-0 font-semibold text-ink">
+                  {index + 1}
+                </span>
+                {step}
+              </li>
+            ))}
+          </ol>
         </div>
         <div className="relative lg:col-span-7">
           <LeadForm />
