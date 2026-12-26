@@ -1,39 +1,45 @@
-import { Header } from "@/components/header"
-import { ScrollField } from "@/components/scroll-field"
-import { ScrollProgress } from "@/components/scroll-progress"
-import { SmoothScroll } from "@/components/smooth-scroll"
-import { ScrollytellingHero } from "@/components/scrollytelling-hero"
-import { Marquee } from "@/components/marquee"
-import { Services } from "@/components/services"
+import type { Metadata } from "next"
+import { Hero } from "@/components/hero"
+import { LeadSection } from "@/components/lead-form"
 import { Process } from "@/components/process"
-import { About } from "@/components/about"
-import { Experience } from "@/components/experience"
 import { Projects } from "@/components/projects"
-import { Skills } from "@/components/skills"
-import { Certifications } from "@/components/certifications"
-import { Contact } from "@/components/contact"
-import { BackToTop } from "@/components/back-to-top"
+import { Services } from "@/components/services"
+import { SITE } from "@/lib/site"
+
+export const metadata: Metadata = { alternates: { canonical: "/" } }
+
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": `${SITE.url}/#negocio`,
+  name: SITE.name,
+  description:
+    "Site que recebe pedido de orçamento, automação que responde e sistema que organiza, para negócio pequeno em Recife e região.",
+  url: SITE.url,
+  image: `${SITE.url}/opengraph-image`,
+  telephone: SITE.phone,
+  email: SITE.email,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Camaragibe",
+    addressRegion: "PE",
+    addressCountry: "BR",
+  },
+  areaServed: [
+    { "@type": "City", name: "Recife" },
+    { "@type": "City", name: "Camaragibe" },
+  ],
+}
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen">
-      <SmoothScroll />
-      <ScrollField />
-      <ScrollProgress />
-      <Header />
-      <main className="relative z-10">
-        <ScrollytellingHero />
-        <Marquee />
-        <Services />
-        <Process />
-        <Projects />
-        <About />
-        <Experience />
-        <Skills />
-        <Certifications />
-        <Contact />
-      </main>
-      <BackToTop />
-    </div>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
+      <Hero />
+      <LeadSection />
+      <Services />
+      <Process />
+      <Projects />
+    </>
   )
 }

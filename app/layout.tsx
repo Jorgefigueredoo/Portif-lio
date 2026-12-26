@@ -1,55 +1,32 @@
-import type React from "react"
+import type { ReactNode } from "react"
 import type { Metadata, Viewport } from "next"
 import { GeistSans } from "geist/font/sans"
-import { GeistMono } from "geist/font/mono"
-import { Instrument_Serif } from "next/font/google"
+import { Footer } from "@/components/footer"
+import { Header } from "@/components/header"
+import { SITE } from "@/lib/site"
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
 
-/* Serifa itálica usada só nos trechos de ênfase dos títulos. */
-const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-serif",
-  display: "swap",
-})
+const title = "Jorge Antonio | Site, automação e sistema para negócio pequeno em Recife"
+const description =
+  "O site que recebe o pedido de orçamento, a automação que responde na hora e o sistema que organiza. Para negócio pequeno em Recife, Camaragibe e região."
 
 export const metadata: Metadata = {
-  title: "Jorge Antonio — Automação e sistemas para negócios locais",
-  description:
-    "Automação de atendimento e sistemas sob medida para negócios locais em Recife: resposta fora do horário, aviso de reparo pronto, pedido de avaliação no Google e lembrete de troca.",
-  openGraph: {
-    title: "Jorge Antonio — Automação e sistemas para negócios locais",
-    description: "Tiro do seu dia o trabalho que se repete: responder, avisar e lembrar o cliente na hora certa.",
-    images: ["/images/portfolio-preview.png"],
-    locale: "pt_BR",
-    type: "website",
-  },
+  metadataBase: new URL(SITE.url),
+  title: { default: title, template: "%s | Jorge Antonio" },
+  description,
+  openGraph: { title, description, siteName: SITE.name, locale: "pt_BR", type: "website" },
+  twitter: { card: "summary_large_image" },
 }
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
-    { media: "(prefers-color-scheme: light)", color: "#f5f3ee" },
-  ],
-}
+export const viewport: Viewport = { themeColor: "#fbfaf7" }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="pt-BR"
-      suppressHydrationWarning
-      className={`${GeistSans.variable} ${GeistMono.variable} ${instrument.variable}`}
-    >
+    <html lang="pt-BR" className={GeistSans.variable}>
       <body>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
-          {children}
-        </ThemeProvider>
+        <Header />
+        <main>{children}</main>
+        <Footer />
       </body>
     </html>
   )

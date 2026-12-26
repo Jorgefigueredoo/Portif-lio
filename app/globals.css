@@ -3,474 +3,113 @@
 @tailwind utilities;
 
 /* ============================================================
-   Sistema de design "Brasa" — tinta quente sobre papel escuro, com um
-   único laranja-brasa como ponto de cor.
+   Papel claro, tinta escura e uma cor de destaque.
 
-   Regras do sistema:
-   - Superfícies e textos são neutros (levemente quentes, nunca azulados).
-   - A brasa aparece só onde há intenção: ação, foco, estado ativo e os
-     trechos em serifa itálica dos títulos.
-   - Três vozes tipográficas: Geist (texto e títulos), Geist Mono
-     (etiquetas, metadados, números) e Instrument Serif itálica (ênfase).
+   A cor de destaque (--accent) existe só em .btn-primary. Foco, erro,
+   links e ícones usam a tinta: assim o botão é o único ponto de cor.
    ============================================================ */
 
 @layer base {
   :root {
-    /* --- Superfícies e texto (tema claro: papel) --- */
-    --bg: 245 243 238;
-    --bg-2: 238 235 228;
-    --panel: 251 250 247;
-    --panel-2: 241 238 232;
+    --bg: 251 250 247;
+    --panel: 255 255 255;
+    --panel-2: 243 240 234;
     --line: 222 218 209;
     --txt: 22 21 19;
-    --txt-soft: 84 80 73;
-    --txt-dim: 122 117 108;
-
-    /* --- Brasa (escurecida no claro para manter 4.5:1 em texto) --- */
-    --tone-accent: 196 60 18;
-    --tone-accent-soft: 234 98 52;
-    --tone-live: 22 163 74;
-
-    /* --- Realce de código no cartão do hero --- */
-    --code-key: 196 60 18;
-    --code-type: 37 99 235;
-    --code-str: 21 128 61;
-    --code-ann: 161 98 7;
-
-    /* --- Tokens shadcn/ui (HSL) --- */
-    --background: 43 23% 95%;
-    --foreground: 40 7% 8%;
-    --card: 45 27% 98%;
-    --card-foreground: 40 7% 8%;
-    --popover: 45 27% 98%;
-    --popover-foreground: 40 7% 8%;
-    --primary: 15 83% 42%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 40 19% 93%;
-    --secondary-foreground: 40 7% 8%;
-    --muted: 40 19% 93%;
-    --muted-foreground: 37 6% 45%;
-    --accent: 15 83% 42%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 41 16% 84%;
-    --input: 41 16% 84%;
-    --ring: 15 83% 42%;
-    --radius: 0.875rem;
-
-    /* --- Campo da rolagem (ver <ScrollField>) --- */
-    --scroll-progress: 0; /* 0 a 1, quanto da página já passou */
-    --scroll-speed: 0; /* -1 a 1, velocidade com sinal (negativo = subindo) */
+    --txt-soft: 74 70 64;
+    --txt-dim: 104 99 91;
+    --accent: 196 60 18;
+    --accent-strong: 164 48 12;
   }
 
-  .dark {
-    /* --- Superfícies e texto (tema escuro: carvão) --- */
-    --bg: 10 10 9;
-    --bg-2: 16 16 14;
-    --panel: 20 19 17;
-    --panel-2: 28 27 24;
-    --line: 40 38 35;
-    --txt: 237 234 228;
-    --txt-soft: 170 166 158;
-    --txt-dim: 118 114 107;
-
-    --tone-accent: 255 106 61;
-    --tone-accent-soft: 255 146 104;
-    --tone-live: 74 222 128;
-
-    --code-key: 255 128 90;
-    --code-type: 125 185 255;
-    --code-str: 163 230 140;
-    --code-ann: 250 204 110;
-
-    /* --- Tokens shadcn/ui (HSL) --- */
-    --background: 60 5% 4%;
-    --foreground: 40 18% 91%;
-    --card: 40 8% 7%;
-    --card-foreground: 40 18% 91%;
-    --popover: 40 8% 7%;
-    --popover-foreground: 40 18% 91%;
-    --primary: 14 100% 62%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 43 7% 10%;
-    --secondary-foreground: 40 18% 91%;
-    --muted: 43 7% 10%;
-    --muted-foreground: 39 5% 64%;
-    --accent: 14 100% 62%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 63% 41%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 36 7% 15%;
-    --input: 36 7% 15%;
-    --ring: 14 100% 62%;
-  }
-}
-
-@layer base {
   * {
-    @apply border-border;
+    @apply border-line;
   }
 
   html {
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
     @apply bg-page font-sans text-ink antialiased;
-    overflow-x: hidden;
-    font-feature-settings: "ss01", "cv11";
   }
 
   h1,
   h2,
-  h3,
-  h4,
-  .font-display {
-    letter-spacing: -0.035em;
+  h3 {
+    letter-spacing: -0.03em;
+  }
+
+  ::selection {
+    background-color: rgb(var(--txt));
+    color: rgb(var(--bg));
+  }
+
+  :focus-visible {
+    outline: 3px solid rgb(var(--txt));
+    outline-offset: 3px;
   }
 }
 
-/* ============================================================
-   Componentes reutilizáveis
-   ============================================================ */
-
 @layer components {
-  /* Etiqueta em mono: "(01) Sobre". O ponto de brasa marca a seção. */
-  .eyebrow {
-    @apply inline-flex items-center gap-2.5 font-mono text-[0.72rem] font-medium uppercase tracking-[0.18em] text-ink-dim;
+  .container-page {
+    @apply mx-auto max-w-6xl px-5 sm:px-8;
   }
 
-  .eyebrow::before {
-    content: "";
-    @apply h-1.5 w-1.5 rounded-full bg-tone-accent;
-  }
-
-  /* Trecho em serifa itálica dentro de um título. A serifa tem a altura-x
-     menor que a Geist, então ganha um pouco de corpo para equilibrar. */
-  .accent-serif {
-    @apply font-serif font-normal italic text-tone-accent;
-    font-size: 1.08em;
-    letter-spacing: -0.01em;
-  }
-
-  /* Superfície padrão: borda fina e um degrau de luz no topo. */
-  .surface {
-    @apply relative rounded-3xl border border-line bg-panel;
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 30px 60px -40px rgb(0 0 0 / 0.35);
-  }
-
-  .dark .surface {
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 40px 80px -50px rgb(0 0 0 / 0.9);
-  }
-
-  /* Pílula de tecnologia. */
-  .chip {
-    @apply inline-flex items-center rounded-full border border-line bg-panel-2/60 px-3 py-1 font-mono text-[0.72rem] text-ink-soft transition-colors duration-300;
-  }
-
-  .chip:hover {
-    @apply border-tone-accent/50 text-ink;
-  }
-
-  /* Botão principal — brasa sólida. */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-tone-accent px-6 py-3 text-[0.95rem] font-medium text-white transition-all duration-300;
-    box-shadow: 0 12px 30px -14px rgb(var(--tone-accent) / 0.9);
+    @apply inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl px-7 py-3 text-lg font-medium text-white transition-colors duration-200;
+    background-color: rgb(var(--accent));
   }
 
   .btn-primary:hover {
-    @apply -translate-y-0.5;
-    background-color: rgb(var(--tone-accent-soft));
+    background-color: rgb(var(--accent-strong));
   }
 
-  .dark .btn-primary {
-    @apply text-[#160a05];
-  }
-
-  /* Botão secundário — contorno fino. */
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-panel/60 px-6 py-3 text-[0.95rem] font-medium text-ink backdrop-blur transition-all duration-300;
+    @apply inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl border border-ink-dim px-7 py-3 text-lg font-medium text-ink transition-colors duration-200 hover:border-ink hover:bg-panel-2;
   }
 
-  .btn-ghost:hover {
-    @apply -translate-y-0.5 border-ink/30 bg-panel-2;
+  .text-link {
+    @apply underline decoration-ink-dim underline-offset-4 transition-colors hover:decoration-ink;
   }
 
-  /* Link sublinhado que cresce da esquerda. */
-  .link-underline {
-    background-image: linear-gradient(currentColor, currentColor);
-    background-size: 0% 1px;
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    transition: background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  .surface {
+    @apply rounded-2xl border border-line bg-panel;
   }
 
-  .link-underline:hover {
-    background-size: 100% 1px;
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line bg-panel px-3 py-1 text-sm text-ink-soft;
   }
 
-  /* ----------------------------------------------------------
-     Rolagem — barra de progresso e faixa reativa.
-     ---------------------------------------------------------- */
-
-  /* Escala em X em vez de mudar a largura: sem layout, só composição. */
-  .scroll-progress-bar {
-    @apply block h-full w-full origin-left bg-tone-accent;
-    transform: scaleX(var(--scroll-progress));
+  .field {
+    @apply block min-h-[3.25rem] w-full rounded-xl border border-ink-dim bg-panel px-4 py-3 text-lg text-ink placeholder:text-ink-dim;
   }
 
-  /* A faixa se deforma conforme a velocidade da rolagem. */
-  .marquee-band {
-    transform: skewX(calc(var(--scroll-speed) * -10deg));
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  .field:focus-visible {
+    outline-offset: 0;
   }
 
-  /* Empurra o conteúdo a favor da rolagem, em camada separada para não
-     disputar o `transform` com a animação `scroll-x`. */
-  .marquee-push {
-    transform: translate3d(calc(var(--scroll-speed) * -120px), 0, 0);
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  /* Texto vazado (só contorno), usado na faixa e no rodapé. */
-  .text-outline {
-    color: transparent;
-    -webkit-text-stroke: 1px rgb(var(--txt) / 0.35);
+  .field[aria-invalid="true"] {
+    @apply border-ink;
+    box-shadow: inset 0 0 0 1px rgb(var(--txt));
   }
 }
 
 /* ============================================================
-   Fundo: grão + grade
+   Entrada discreta das seções (ver <Reveal>). Sem JS, nada se esconde.
    ============================================================ */
-
-/* Grão de filme por cima de tudo. Fica num pseudo-elemento fixo para não
-   repintar com a rolagem; o SVG é gerado uma vez e reaproveitado. */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-.dark body::after {
-  opacity: 0.07;
-}
-
-/* ============================================================
-   Animações
-   ============================================================ */
-
-@keyframes scroll-x {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* ------------------------------------------------------------
-   Revelação ao rolar
-   ------------------------------------------------------------ */
-.reveal {
-  opacity: 0;
-  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    clip-path 1s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Sobe e assenta. */
-.reveal-rise {
-  transform: translate3d(0, 32px, 0);
-}
-
-/* Cortina: o conteúdo se desenha de baixo para cima. */
-.reveal-wipe {
-  transform: translate3d(0, 18px, 0);
-  clip-path: inset(0 0 100% 0);
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-  clip-path: inset(0 0 0 0);
-}
-
-/* ------------------------------------------------------------
-   Entrada palavra a palavra (ver <RevealWords>).
-   ------------------------------------------------------------ */
-
-/* A máscara recorta a palavra enquanto ela sobe. O padding compensa as
-   hastes descendentes (g, j, y), que a borda cortaria. */
-.word-mask {
-  display: inline-block;
-  overflow: hidden;
-  padding-bottom: 0.14em;
-  margin-bottom: -0.14em;
-  vertical-align: bottom;
-}
-
-.word-rise {
-  display: inline-block;
-  transform: translate3d(0, 110%, 0);
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.word-rise.is-visible {
-  transform: translate3d(0, 0, 0);
-}
-
-/* ============================================================
-   Detalhes do navegador
-   ============================================================ */
-
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: rgb(var(--bg));
-}
-
-::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-  background: rgb(var(--txt) / 0.18);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgb(var(--tone-accent) / 0.8);
-}
-
-::selection {
-  background-color: rgb(var(--tone-accent));
-  color: #fff;
-}
-
-button:not(:disabled),
-[role="button"]:not([aria-disabled="true"]) {
-  cursor: pointer;
-}
-
-:focus-visible {
-  outline: 2px solid rgb(var(--tone-accent));
-  outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   .reveal {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    transition:
+      opacity 0.5s ease-out,
+      transform 0.5s ease-out;
+  }
+
+  .reveal.is-visible {
     opacity: 1;
     transform: none;
-    clip-path: none;
-  }
-
-  .word-rise {
-    transform: none;
-  }
-
-  .marquee-band,
-  .marquee-push {
-    transform: none;
-  }
-}
-
-/* ============================================================
-   Lenis — rolagem suave (ver <SmoothScroll>).
-
-   O Lenis controla o deslocamento por JS, então o scroll nativo do
-   navegador precisa sair do caminho. As classes abaixo só existem
-   enquanto o Lenis está ativo; sem JS ou com "reduzir movimento", a
-   página volta ao scroll normal.
-   ============================================================ */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
-.lenis.lenis-stopped {
-  overflow: clip;
-}
-
-.lenis.lenis-smooth iframe {
-  pointer-events: none;
-}
-
-/* ============================================================
-   Scrollytelling do hero (ver <ScrollytellingHero>).
-   ============================================================ */
-
-/* Empilha textos e cenas na mesma célula de grade: o container assume o
-   tamanho do maior filho e o GSAP cuida da entrada/saída de cada um. */
-.scrolly-stack > * {
-  grid-area: 1 / 1;
-}
-
-/* Antes do JS carregar, só o primeiro passo e a primeira cena aparecem —
-   sem isso o HTML do servidor mostraria os quatro sobrepostos. O GSAP
-   assume a visibilidade com estilos inline depois de montar. */
-@media (prefers-reduced-motion: no-preference) {
-  .scrolly-step:not(:first-child),
-  .scrolly-scene:not(:first-child) {
-    visibility: hidden;
-  }
-}
-
-/* Realce de sintaxe do cartão de código. */
-.tok-key {
-  color: rgb(var(--code-key));
-}
-.tok-type {
-  color: rgb(var(--code-type));
-}
-.tok-str {
-  color: rgb(var(--code-str));
-}
-.tok-ann {
-  color: rgb(var(--code-ann));
-}
-
-@media (prefers-reduced-motion: reduce) {
-  /* Sem pin nem troca de cena: os textos viram uma lista simples e só a
-     primeira cena (o retrato) fica à mostra. */
-  .scrolly-stack {
-    display: block;
-  }
-
-  .scrolly-step {
-    margin-bottom: 3.5rem;
-  }
-
-  .scrolly-step:last-child {
-    margin-bottom: 0;
-  }
-
-  .scrolly-scene:not(:first-child),
-  .scrolly-bar {
-    display: none;
-  }
-}
-
-/* ============================================================
-   Pilha de projetos (ver <Projects>).
-   ============================================================ */
-@media (prefers-reduced-motion: reduce) {
-  .project-slot {
-    position: static !important;
   }
 }
