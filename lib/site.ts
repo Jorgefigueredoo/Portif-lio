@@ -2,7 +2,7 @@
 export const SITE = {
   url: "https://www.jorgefigueredo.com.br",
   name: "Jorge Antonio",
-  email: "jorgeafigueredo@gmail.com",
+  email: "jorgefigueredo.contato@gmail.com",
   phone: "+5581973324911",
   phoneLabel: "(81) 97332-4911",
   city: "Camaragibe e Recife, PE",
