@@ -8,7 +8,7 @@ import { SITE } from "@/lib/site"
 
 export const metadata: Metadata = {
   title: "Sobre mim e trajetória técnica",
-  description: "Trajetória, tecnologias, formação e projetos de Jorge Antonio, desenvolvedor em Recife.",
+  description: "Trajetória, tecnologias, formação e projetos de Jorge Figueredo, desenvolvedor em Recife.",
   alternates: { canonical: "/sobre" },
 }
 
@@ -21,7 +21,7 @@ export default function Sobre() {
             Sobre mim e trajetória técnica
           </h1>
           <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-ink-soft sm:text-xl">
-            Sou Jorge Antonio, desenvolvedor em Recife. Estudo Análise e Desenvolvimento de Sistemas no Senac e trabalho
+            Sou Jorge Figueredo, desenvolvedor em Recife. Estudo Análise e Desenvolvimento de Sistemas no Senac e trabalho
             com Java, Spring Boot e React.
           </p>
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-lg font-medium text-ink">
@@ -36,7 +36,7 @@ export default function Sobre() {
         <div className="aspect-[4/5] w-48 overflow-hidden rounded-2xl border border-line md:col-span-4 md:w-full md:max-w-xs md:justify-self-end">
           <Image
             src="/images/jorge-profile.webp"
-            alt="Jorge Antonio sorrindo, de terno azul e camisa branca"
+            alt="Jorge Figueredo sorrindo, de terno azul e camisa branca"
             width={1000}
             height={1333}
             priority

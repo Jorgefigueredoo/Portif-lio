@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og"
 
-export const alt = "Chegou um pedido de orçamento. Em quanto tempo sai a resposta? Jorge Antonio, Recife e região."
+export const alt = "Chegou um pedido de orçamento. Em quanto tempo sai a resposta? Jorge Figueredo, Recife e região."
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
@@ -19,7 +19,7 @@ export default function OpengraphImage() {
           color: "#161513",
         }}
       >
-        <div style={{ display: "flex", fontSize: 34 }}>Jorge Antonio</div>
+        <div style={{ display: "flex", fontSize: 34 }}>Jorge Figueredo</div>
         <div style={{ display: "flex", fontSize: 82, lineHeight: 1.08, letterSpacing: -3 }}>
           Chegou um pedido de orçamento. Em quanto tempo sai a resposta?
         </div>

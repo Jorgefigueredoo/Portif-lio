@@ -6,13 +6,13 @@ import { Header } from "@/components/header"
 import { SITE } from "@/lib/site"
 import "./globals.css"
 
-const title = "Jorge Antonio | Site, automação e sistema para negócio pequeno em Recife"
+const title = "Jorge Figueredo | Site, automação e sistema para negócio pequeno em Recife"
 const description =
   "O site que recebe o pedido de orçamento, a automação que responde na hora e o sistema que organiza. Para negócio pequeno em Recife, Camaragibe e região."
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: title, template: "%s | Jorge Antonio" },
+  title: { default: title, template: "%s | Jorge Figueredo" },
   description,
   openGraph: { title, description, siteName: SITE.name, locale: "pt_BR", type: "website" },
   twitter: { card: "summary_large_image" },

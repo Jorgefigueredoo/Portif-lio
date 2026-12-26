@@ -1,7 +1,7 @@
 /** Dados de contato e identidade, usados na página, na metadata e no JSON-LD. */
 export const SITE = {
   url: "https://www.jorgefigueredo.com.br",
-  name: "Jorge Antonio",
+  name: "Jorge Figueredo",
   email: "jorgefigueredo.contato@gmail.com",
   phone: "+5581973324911",
   phoneLabel: "(81) 97332-4911",
