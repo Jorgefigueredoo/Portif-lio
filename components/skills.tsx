@@ -37,13 +37,13 @@ const CATEGORIES: { title: string; skills: string[] }[] = [
 
 export function Skills() {
   return (
-    <section id="stack" className="border-y border-line bg-panel-2 py-16 sm:py-24">
+    <section id="stack" className="border-y border-line py-16 sm:py-24">
       <div className="container-page">
         <SectionHeading title="Stack" description="Tecnologias e práticas da formação e do dia a dia de projeto." />
         <dl>
           {CATEGORIES.map(({ title, skills }) => (
             <div key={title} className="grid gap-4 border-t border-line py-7 md:grid-cols-12 md:gap-8">
-              <dt className="text-xl font-semibold text-ink md:col-span-3">{title}</dt>
+              <dt className="text-xl font-extrabold text-ink md:col-span-3">{title}</dt>
               <dd className="flex flex-wrap gap-2 md:col-span-9">
                 {skills.map((skill) => (
                   <span key={skill} className="chip">

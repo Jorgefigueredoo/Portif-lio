@@ -3,32 +3,35 @@
 @tailwind utilities;
 
 /* ============================================================
-   Papel claro, tinta escura e uma cor de destaque.
+   Identidade JF: fundo quase preto, texto claro e um âmbar.
 
-   A cor de destaque (--accent) aparece em quatro lugares: botão principal,
-   rótulo de seção, checks de "Como funciona" e sublinhado de "Abrir o site".
-   Só o botão é preenchido com ela. Foco, erro e o resto usam a tinta.
+   Regra do âmbar (--accent): ele marca UMA coisa por tela. Botão principal,
+   preço, a linha de "Como funciona" e o foco dos campos. Nada mais.
    ============================================================ */
 
 @layer base {
   :root {
-    --bg: 251 250 247;
-    --panel: 255 255 255;
-    --panel-2: 243 240 234;
-    --line: 222 218 209;
-    --txt: 22 21 19;
-    --txt-soft: 74 70 64;
-    --txt-dim: 104 99 91;
-    --accent: 196 60 18;
-    --accent-strong: 164 48 12;
+    color-scheme: dark;
+
+    --bg: 11 14 19; /* #0B0E13 */
+    --panel: 19 22 27; /* #13161B */
+    --line: 37 43 52; /* #252B34 */
+    --txt: 242 244 247; /* #F2F4F7 */
+    --txt-dim: 125 134 148; /* #7D8694 */
+    --accent: 255 176 32; /* #FFB020 */
+    --accent-hover: 255 196 92;
+    --positive: 47 208 123; /* #2FD07B */
+    --danger: 255 112 112;
+
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
     /* Respiro acima e abaixo de toda seção da home (ver .section). */
-    --section-space: 3.5rem;
+    --section-space: 4.5rem;
   }
 
   @media (min-width: 640px) {
     :root {
-      --section-space: 5.5rem;
+      --section-space: 7.5rem;
     }
   }
 
@@ -42,13 +45,15 @@
   }
 
   body {
-    @apply bg-page font-sans text-ink antialiased;
+    @apply bg-page font-sans font-medium text-ink antialiased;
+    font-optical-sizing: auto; /* usa o corte Display da Inter nos títulos grandes */
   }
 
   h1,
   h2,
   h3 {
     letter-spacing: -0.03em;
+    line-height: 1.05;
   }
 
   ::selection {
@@ -64,28 +69,60 @@
 
 @layer components {
   .container-page {
-    @apply mx-auto max-w-6xl px-5 sm:px-8;
+    @apply mx-auto max-w-[80rem] px-5 sm:px-8;
   }
 
   .section {
     padding-block: var(--section-space);
   }
 
-  .section-label {
-    @apply mb-3 text-base font-medium text-accent;
+  .title-hero {
+    @apply text-balance font-black text-ink;
+    /* No celular acompanha a largura para o título fechar em quatro linhas. */
+    font-size: min(2.75rem, 10.9vw);
+    word-spacing: 0.04em;
+  }
+
+  @media (min-width: 640px) {
+    .title-hero {
+      font-size: clamp(3.25rem, 5.3vw, 4.75rem);
+    }
+  }
+
+  .title-page {
+    @apply text-balance font-black text-ink;
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
+  }
+
+  .title-section {
+    @apply text-balance font-extrabold text-ink;
+    font-size: clamp(2.25rem, 4.4vw, 3.75rem);
+  }
+
+  .btn-primary,
+  .btn-ghost {
+    @apply inline-flex min-h-14 items-center justify-center gap-2.5 rounded-xl px-7 text-lg font-semibold;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      transform 0.2s var(--ease);
   }
 
   .btn-primary {
-    @apply inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl px-7 py-3 text-lg font-medium text-white transition-colors duration-200;
-    background-color: rgb(var(--accent));
+    @apply bg-accent text-page;
   }
 
   .btn-primary:hover {
-    background-color: rgb(var(--accent-strong));
+    background-color: rgb(var(--accent-hover));
   }
 
   .btn-ghost {
-    @apply inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl border border-ink-dim px-7 py-3 text-lg font-medium text-ink transition-colors duration-200 hover:border-ink hover:bg-panel-2;
+    @apply border border-line text-ink hover:border-ink-dim hover:bg-panel;
+  }
+
+  .btn-primary:active,
+  .btn-ghost:active {
+    transform: scale(0.98);
   }
 
   .text-link {
@@ -100,31 +137,209 @@
     @apply inline-flex items-center rounded-full border border-line bg-panel px-3 py-1 text-sm text-ink-soft;
   }
 
+  /* A borda do campo é mais clara que --line para o campo ser percebido (3:1). */
   .field {
-    @apply block min-h-[3.25rem] w-full rounded-xl border border-ink-dim bg-panel px-4 py-3 text-lg text-ink placeholder:text-ink-dim;
+    @apply block min-h-14 w-full rounded-xl border bg-page px-4 py-3.5 text-lg font-medium text-ink placeholder:text-ink-dim;
+    border-color: rgb(var(--txt-dim) / 0.75);
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
   }
 
-  .field:focus-visible {
-    outline-offset: 0;
+  .field:hover {
+    border-color: rgb(var(--txt-dim));
   }
 
-  .field[aria-invalid="true"] {
-    @apply border-ink;
-    box-shadow: inset 0 0 0 1px rgb(var(--txt));
+  .field:focus {
+    outline: none;
+    border-color: rgb(var(--accent));
+    box-shadow: 0 0 0 1px rgb(var(--accent));
+  }
+
+  .field[aria-invalid="true"]:not(:focus) {
+    border-color: rgb(var(--danger));
+    box-shadow: 0 0 0 1px rgb(var(--danger));
+  }
+
+  select.field {
+    @apply appearance-none pr-12;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%237D8694' stroke-width='2.5'%3E%3Cpath d='m5 7.5 5 5 5-5'/%3E%3C/svg%3E");
+    background-position: right 1rem center;
+    background-repeat: no-repeat;
+    background-size: 1.25rem;
+  }
+
+  /* Campo do formulário: no celular o erro fica logo abaixo; em tela maior,
+     ao lado do rótulo, onde aparece sem empurrar os outros campos. */
+  .form-row {
+    display: grid;
+    gap: 0.5rem 1.25rem;
+    grid-template-areas: "label" "control" "error";
+  }
+
+  .form-row > :nth-child(1) {
+    grid-area: label;
+  }
+
+  .form-row > :nth-child(2) {
+    grid-area: control;
+  }
+
+  .form-row > :nth-child(3) {
+    grid-area: error;
+  }
+
+  @media (min-width: 640px) {
+    .form-row {
+      grid-template-columns: auto 1fr;
+      grid-template-areas: "label error" "control control";
+    }
+
+    .form-row > :nth-child(3) {
+      align-self: end;
+      justify-self: end;
+      text-align: right;
+    }
   }
 }
 
 /* ============================================================
-   Entrada discreta das seções (ver <Reveal>). É só um deslize curto: o
-   conteúdo nunca fica invisível à espera da rolagem.
+   Hero. No celular a demonstração vem logo abaixo do título; no desktop ela
+   ocupa a coluna da direita inteira.
+   ============================================================ */
+.hero-grid {
+  display: grid;
+  grid-template-areas: "title" "demo" "text";
+}
+
+.hero-grid > :nth-child(1) {
+  grid-area: title;
+}
+
+.hero-grid > :nth-child(2) {
+  grid-area: text;
+}
+
+.hero-grid > :nth-child(3) {
+  grid-area: demo;
+}
+
+@media (min-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    grid-template-areas: "title demo" "text demo";
+    align-content: center;
+    column-gap: 4rem;
+  }
+
+  .hero-grid > :nth-child(1) {
+    align-self: end;
+  }
+
+  .hero-grid > :nth-child(3) {
+    align-self: center;
+  }
+}
+
+/* ============================================================
+   Cabeçalho: encolhe só com transform, sem empurrar a página.
+   ============================================================ */
+.site-header,
+.site-header-row {
+  transition: transform 0.35s var(--ease);
+}
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-bottom: 1px solid rgb(var(--line));
+  background-color: rgb(var(--bg) / 0.78);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.site-header[data-solid="true"]::before {
+  opacity: 1;
+}
+
+.site-header[data-compact="true"] {
+  transform: translateY(-8px);
+}
+
+.site-header[data-compact="true"] .site-header-row {
+  transform: translateY(4px);
+}
+
+@media (min-width: 640px) {
+  .site-header[data-compact="true"] {
+    transform: translateY(-16px);
+  }
+
+  .site-header[data-compact="true"] .site-header-row {
+    transform: translateY(8px);
+  }
+}
+
+/* ============================================================
+   Movimento. Tudo aqui dentro some com prefers-reduced-motion, e sem JS a
+   página aparece completa.
    ============================================================ */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   .reveal {
-    transform: translate3d(0, 12px, 0);
-    transition: transform 0.5s ease-out;
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+    transition:
+      opacity 0.5s var(--ease),
+      transform 0.5s var(--ease);
   }
 
   .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.service-card {
+  transition:
+    border-color 0.25s,
+    transform 0.35s var(--ease);
+}
+
+.service-card:hover,
+.service-card:focus-within {
+  border-color: rgb(var(--accent));
+  transform: translateY(-4px);
+}
+
+.timeline-fill {
+  transform: scale3d(1, var(--progress, 1), 1);
+  transform-origin: 0 0;
+  transition: transform 0.25s ease-out;
+}
+
+@media (min-width: 768px) {
+  .timeline-fill {
+    transform: scale3d(var(--progress, 1), 1, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .service-card:hover,
+  .service-card:focus-within,
+  .btn-primary:active,
+  .btn-ghost:active {
     transform: none;
   }
 }

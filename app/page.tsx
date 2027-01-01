@@ -36,10 +36,10 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       <Hero />
-      <LeadSection />
       <Services />
       <Process />
       <Projects />
+      <LeadSection />
     </>
   )
 }

@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react"
 import Link from "next/link"
-import { CircleAlert } from "lucide-react"
+import { CountUp } from "@/components/count-up"
+import { Reveal } from "@/components/reveal"
 import { HONEYPOT, LIMITS, NEEDS, validateLead, type LeadErrors, type LeadValues } from "@/lib/lead"
 import { WHATSAPP_URL } from "@/lib/site"
 
@@ -23,8 +24,7 @@ const NETWORK_ERROR = "Não consegui enviar agora. O que você escreveu continua
 function ErrorText({ id, children }: { id: string; children?: string }) {
   if (!children) return null
   return (
-    <p id={id} className="mt-2 flex items-start gap-2 font-medium text-ink">
-      <CircleAlert aria-hidden className="mt-0.5 h-5 w-5 shrink-0" />
+    <p id={id} className="text-pretty font-semibold leading-snug text-danger">
       {children}
     </p>
   )
@@ -32,8 +32,8 @@ function ErrorText({ id, children }: { id: string; children?: string }) {
 
 function Field({ name, label, error, children }: { name: string; label: ReactNode; error?: string; children: ReactNode }) {
   return (
-    <div>
-      <label htmlFor={name} className="mb-2 block text-lg font-medium text-ink">
+    <div className="form-row">
+      <label htmlFor={name} className="text-lg font-semibold text-ink">
         {label}
       </label>
       {children}
@@ -106,7 +106,7 @@ export function LeadForm() {
   if (status === "success") {
     return (
       <div ref={successRef} tabIndex={-1} role="status" className="surface p-7 outline-none sm:p-10">
-        <p className="text-balance text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">
+        <p className="text-balance text-3xl font-extrabold leading-tight tracking-tight text-ink sm:text-4xl">
           Pronto. A resposta já está indo para o seu e-mail.
         </p>
         {values.whatsapp && <p className="mt-4 text-xl text-ink-soft">Te chamo por lá também.</p>}
@@ -136,7 +136,7 @@ export function LeadForm() {
         <textarea
           {...bind("tempo")}
           required
-          rows={1}
+          rows={2}
           maxLength={LIMITS.tempo}
           placeholder="Ex.: responder preço"
           className="field"
@@ -164,7 +164,7 @@ export function LeadForm() {
         name="whatsapp"
         label={
           <>
-            WhatsApp <span className="font-normal text-ink-soft">(opcional)</span>
+            WhatsApp <span className="font-medium text-ink-soft">(opcional)</span>
           </>
         }
         error={errors.whatsapp}
@@ -196,7 +196,7 @@ export function LeadForm() {
             onChange={(event) => update("consentimento", event.target.checked)}
             aria-invalid={errors.consentimento ? true : undefined}
             aria-describedby={errors.consentimento ? "consentimento-erro" : undefined}
-            className="mt-0.5 h-6 w-6 shrink-0 accent-ink"
+            className="mt-0.5 h-6 w-6 shrink-0 cursor-pointer accent-ink"
           />
           <label htmlFor="consentimento" className="text-pretty leading-relaxed text-ink-soft">
             Aceito que meus dados sejam usados para responder este pedido, como explica a{" "}
@@ -206,12 +206,14 @@ export function LeadForm() {
             .
           </label>
         </div>
-        <ErrorText id="consentimento-erro">{errors.consentimento}</ErrorText>
+        <div className="mt-2 pl-9">
+          <ErrorText id="consentimento-erro">{errors.consentimento}</ErrorText>
+        </div>
       </div>
 
       <div role="alert">
         {failure && (
-          <div className="rounded-xl border-2 border-ink bg-panel-2 p-5">
+          <div className="rounded-xl border-2 border-danger bg-page p-5">
             <p className="text-lg text-ink">{failure}</p>
             <a
               href={WHATSAPP_URL}
@@ -226,6 +228,9 @@ export function LeadForm() {
       </div>
 
       <button type="submit" aria-disabled={status === "sending"} className="btn-primary w-full aria-disabled:cursor-wait">
+        {status === "sending" && (
+          <span aria-hidden className="h-5 w-5 animate-spin rounded-full border-[3px] border-page/30 border-t-page" />
+        )}
         {status === "sending" ? "Enviando..." : "Pedir orçamento"}
       </button>
     </form>
@@ -234,34 +239,42 @@ export function LeadForm() {
 
 const AFTER_SUBMIT = [
   "Você envia",
-  "A resposta chega no seu e-mail em menos de um minuto",
+  "A resposta chega no seu e-mail",
   "Eu te respondo pessoalmente até o próximo dia útil",
 ]
 
 export function LeadSection() {
   return (
-    <section id="orcamento" className="border-y border-line section bg-panel-2">
-      <div className="container-page grid gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <p className="section-label">Comece por aqui</p>
-          <h2 className="text-balance text-4xl font-semibold leading-[1.05] text-ink sm:text-[2.75rem]">Peça o seu orçamento</h2>
-          <p className="mt-5 max-w-md text-pretty text-lg leading-relaxed text-ink-soft sm:text-xl">
-            Preencha e veja quanto tempo a resposta leva. É assim que um pedido pode funcionar no seu negócio.
-          </p>
-          <ol className="mt-8 max-w-md space-y-3 border-t border-line pt-6 text-base leading-relaxed text-ink-soft">
-            {AFTER_SUBMIT.map((step, index) => (
-              <li key={step} className="flex gap-3">
-                <span aria-hidden className="w-4 shrink-0 font-semibold text-ink">
-                  {index + 1}
-                </span>
-                {step}
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div className="relative lg:col-span-7">
+    <section id="orcamento" className="section border-t border-line">
+      <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <Reveal className="lg:col-span-5">
+          <div className="lg:sticky lg:top-28">
+            <h2 className="title-section">Peça o seu orçamento</h2>
+            <p className="mt-5 max-w-md text-pretty text-lg leading-relaxed text-ink-soft sm:text-xl">
+              Preencha e veja quanto tempo a resposta leva. É assim que um pedido pode funcionar no seu negócio.
+            </p>
+            <p className="mt-10 text-lg text-ink-soft">
+              Resposta em menos de
+              <span className="mt-1 block text-7xl font-black leading-none tracking-[-0.04em] text-ink sm:text-8xl">
+                <CountUp value={60} />
+                <span className="ml-2 text-3xl font-extrabold tracking-tight">segundos</span>
+              </span>
+            </p>
+            <ol className="mt-10 max-w-md space-y-3 border-t border-line pt-6 text-lg leading-relaxed text-ink-soft">
+              {AFTER_SUBMIT.map((step, index) => (
+                <li key={step} className="flex gap-3">
+                  <span aria-hidden className="w-4 shrink-0 font-extrabold text-ink">
+                    {index + 1}
+                  </span>
+                  <span className="text-balance">{step}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </Reveal>
+        <Reveal delay={70} className="relative lg:col-span-7">
           <LeadForm />
-        </div>
+        </Reveal>
       </div>
     </section>
   )

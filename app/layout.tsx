@@ -1,10 +1,13 @@
 import type { ReactNode } from "react"
 import type { Metadata, Viewport } from "next"
-import { GeistSans } from "geist/font/sans"
+import { Inter } from "next/font/google"
 import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
 import { SITE } from "@/lib/site"
 import "./globals.css"
+
+// O eixo opsz traz o corte Display, usado sozinho nos tamanhos grandes.
+const inter = Inter({ subsets: ["latin"], axes: ["opsz"], variable: "--font-inter", display: "swap" })
 
 const title = "Jorge Figueredo | Site, automação e sistema para negócio pequeno em Recife"
 const description =
@@ -18,14 +21,14 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 }
 
-export const viewport: Viewport = { themeColor: "#fbfaf7" }
+export const viewport: Viewport = { themeColor: "#0B0E13" }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR" className={GeistSans.variable}>
+    <html lang="pt-BR" className={inter.variable}>
       <body>
         <Header />
-        <main>{children}</main>
+        <main className="pt-16 sm:pt-20">{children}</main>
         <Footer />
       </body>
     </html>

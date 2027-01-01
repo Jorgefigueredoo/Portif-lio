@@ -1,6 +1,6 @@
-import { Check } from "lucide-react"
 import { Reveal } from "@/components/reveal"
 import { SectionHeading } from "@/components/section-heading"
+import { Timeline } from "@/components/timeline"
 
 const STEPS = [
   {
@@ -25,33 +25,21 @@ const PROMISES = [
 
 export function Process() {
   return (
-    <section id="como-funciona" className="border-y border-line section bg-panel-2">
+    <section id="como-funciona" className="section border-t border-line">
       <div className="container-page">
         <SectionHeading
-          label="Passo a passo"
           title="Como funciona"
           description="Sem surpresa, por etapas. Do primeiro papo à entrega, você sabe o que vai receber e quando."
         />
 
-        <ol className="grid gap-10 md:grid-cols-3 md:gap-8">
-          {STEPS.map((step, index) => (
-            <li key={step.title}>
-              <Reveal delay={index * 80}>
-                <span aria-hidden className="text-5xl font-semibold tracking-tight text-ink">
-                  {index + 1}
-                </span>
-                <h3 className="mt-5 text-2xl font-semibold text-ink">{step.title}</h3>
-                <p className="mt-3 text-pretty text-lg leading-relaxed text-ink-soft">{step.body}</p>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
+        <Timeline steps={STEPS} />
 
-        <ul className="mt-12 grid items-start gap-x-8 gap-y-5 border-t border-line pt-8 md:grid-cols-3">
-          {PROMISES.map((promise) => (
-            <li key={promise} className="flex items-start gap-3 text-pretty text-lg leading-relaxed text-ink">
-              <Check aria-hidden className="mt-1.5 h-5 w-5 shrink-0 text-accent" />
-              {promise}
+        <ul className="mt-16 grid gap-x-10 gap-y-6 border-t border-line pt-10 sm:mt-20 md:grid-cols-3">
+          {PROMISES.map((promise, index) => (
+            <li key={promise}>
+              <Reveal delay={index * 70}>
+                <p className="text-pretty text-lg font-semibold leading-relaxed text-ink">{promise}</p>
+              </Reveal>
             </li>
           ))}
         </ul>

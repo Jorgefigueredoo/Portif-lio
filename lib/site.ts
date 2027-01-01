@@ -6,6 +6,8 @@ export const SITE = {
   phone: "+5581973324911",
   phoneLabel: "(81) 97332-4911",
   city: "Camaragibe e Recife, PE",
+  /** Endereço completo do perfil. Vazio, o link não aparece no rodapé. */
+  instagram: "" as string,
   github: "https://github.com/Jorgefigueredoo",
   linkedin: "https://www.linkedin.com/in/jorge-antonio-282874303/",
 } as const

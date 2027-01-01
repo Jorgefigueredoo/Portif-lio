@@ -32,7 +32,7 @@ export function Certifications() {
               <p className="text-ink-soft">
                 {EDUCATION.period} · {EDUCATION.status}
               </p>
-              <h3 className="mt-3 text-2xl font-semibold leading-tight text-ink">{EDUCATION.title}</h3>
+              <h3 className="mt-3 text-2xl font-extrabold leading-tight text-ink">{EDUCATION.title}</h3>
               <p className="mt-2 text-lg text-ink">{EDUCATION.institution}</p>
               <p className="mt-4 leading-relaxed text-ink-soft">{EDUCATION.description}</p>
             </div>

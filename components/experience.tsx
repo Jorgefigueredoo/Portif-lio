@@ -72,7 +72,7 @@ export function Experience() {
                     <p className="mt-1">{exp.location}</p>
                   </div>
                   <div className="md:col-span-9">
-                    <h3 className="text-2xl font-semibold text-ink">{exp.title}</h3>
+                    <h3 className="text-2xl font-extrabold text-ink">{exp.title}</h3>
                     <p className="mt-1 text-lg text-ink-soft">{exp.company}</p>
                     {exp.highlight && <p className="mt-3 font-medium text-ink">{exp.highlight}</p>}
                     <ul className="mt-5 list-disc space-y-2 pl-5 leading-relaxed text-ink-soft">

@@ -9,7 +9,7 @@ interface RevealProps {
   className?: string
 }
 
-/** Entrada discreta: o bloco desliza uma vez, quando chega à tela. */
+/** Entrada discreta: o bloco sobe e aparece uma vez, quando chega à tela. */
 export function Reveal({ children, delay = 0, className = "" }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)

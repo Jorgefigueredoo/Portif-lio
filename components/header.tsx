@@ -1,24 +1,37 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { Menu, X } from "lucide-react"
+import { Logo } from "@/components/logo"
 import { SITE } from "@/lib/site"
 
 const NAV_ITEMS = [
   { href: "/#servicos", label: "Serviços" },
-  { href: "/#trabalhos", label: "Trabalhos" },
   { href: "/#como-funciona", label: "Como funciona" },
+  { href: "/#trabalhos", label: "Trabalhos" },
   { href: "/#orcamento", label: "Orçamento" },
 ]
 
+/** Rolagem, em pixels, a partir da qual o cabeçalho encolhe e ganha fundo. */
+const COMPACT_AFTER = 80
+
 export function Header() {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > COMPACT_AFTER)
+    update()
+    window.addEventListener("scroll", update, { passive: true })
+    return () => window.removeEventListener("scroll", update)
+  }, [])
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-page">
-      <div className="container-page flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="text-lg font-semibold tracking-tight text-ink" onClick={() => setOpen(false)}>
+    <header className="site-header fixed inset-x-0 top-0 z-50" data-compact={scrolled && !open} data-solid={scrolled || open}>
+      <div className="site-header-row container-page flex h-16 items-center justify-between gap-4 sm:h-20">
+        <Link href="/" className="flex items-center gap-3.5 text-lg font-extrabold tracking-tight text-ink" onClick={() => setOpen(false)}>
+          <Logo className="h-8 w-auto text-accent" />
           {SITE.name}
         </Link>
 
@@ -43,17 +56,19 @@ export function Header() {
       </div>
 
       {open && (
-        <nav id="menu-celular" aria-label="Principal" className="container-page border-t border-line pb-4 md:hidden">
-          {NAV_ITEMS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              className="block border-b border-line py-4 text-xl font-medium text-ink last:border-0"
-            >
-              {item.label}
-            </Link>
-          ))}
+        <nav id="menu-celular" aria-label="Principal" className="border-b border-line bg-page md:hidden">
+          <div className="container-page pb-4">
+            {NAV_ITEMS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="block border-t border-line py-4 text-xl font-semibold text-ink"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
         </nav>
       )}
     </header>

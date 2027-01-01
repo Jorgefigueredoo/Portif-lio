@@ -17,7 +17,7 @@ export default function Sobre() {
     <>
       <section className="container-page grid gap-10 pb-16 pt-14 sm:pt-24 md:grid-cols-12 md:items-end">
         <div className="md:col-span-8">
-          <h1 className="text-balance text-4xl font-semibold leading-[1.05] text-ink sm:text-6xl">
+          <h1 className="title-page">
             Sobre mim e trajetória técnica
           </h1>
           <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-ink-soft sm:text-xl">

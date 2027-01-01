@@ -13,7 +13,7 @@ const DELETE_URL = `mailto:${SITE.email}?subject=${encodeURIComponent("Excluir m
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-12">
-      <h2 className="text-2xl font-semibold text-ink sm:text-3xl">{title}</h2>
+      <h2 className="text-2xl font-extrabold text-ink sm:text-3xl">{title}</h2>
       <div className="mt-4 grid gap-4 text-pretty text-lg leading-relaxed text-ink-soft">{children}</div>
     </section>
   )
@@ -29,7 +29,7 @@ export default function Privacidade() {
   return (
     <article className="container-page pb-24 pt-14 sm:pt-24">
       <div className="max-w-2xl">
-        <h1 className="text-balance text-4xl font-semibold leading-[1.05] text-ink sm:text-6xl">Política de privacidade</h1>
+        <h1 className="title-page">Política de privacidade</h1>
         <p className="mt-6 text-lg text-ink-soft">Atualizada em 26 de dezembro de 2026.</p>
 
         <Block title="Quem cuida dos seus dados">

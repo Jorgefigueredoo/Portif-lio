@@ -75,7 +75,7 @@ export function AcademicProjects() {
                   sizes="(max-width: 768px) 92vw, 540px"
                   className="aspect-[16/10] w-full rounded-2xl border border-line bg-panel object-contain"
                 />
-                <h3 className="mt-5 text-2xl font-semibold text-ink">{project.title}</h3>
+                <h3 className="mt-5 text-2xl font-extrabold text-ink">{project.title}</h3>
                 <p className="mt-3 text-pretty text-lg leading-relaxed text-ink-soft">{project.description}</p>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {project.technologies.map((tech) => (
